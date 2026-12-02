@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Образац+ – цене</title>
-<meta name="description" content="Цене програма Образац+ по броју корисника: Соло, Канцеларија и Велика канцеларија, месечно или годишње. Калкулатор показује који пакет је најповољнији за вашу канцеларију.">
+<meta name="description" content="Цене програма Образац+: плаћа се по кључу, а један кључ ради на једном рачунару. Један кључ 8,50 € месечно, од два до пет кључева 7,50 € по кључу, шест и више 7 € по кључу; годишње плаћање је десет месеци.">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <script>
   (function(){ try { var t = localStorage.getItem('obrazac-tema'); if (t === 'tamno' || t === 'svetlo') document.documentElement.dataset.tema = t; } catch (e) {} })();
@@ -64,16 +64,10 @@
   .figura input:focus{outline:none;border-bottom-color:var(--p)}
   .jed{color:var(--muted);font-size:15px}
   input[type=range]{width:100%;accent-color:var(--p);margin:14px 0 6px}
-  .lestvica{display:flex;height:26px;border-radius:4px;overflow:hidden;border:1px solid var(--line)}
-  .traka{background:color-mix(in srgb,var(--band) 22%,transparent);display:flex;align-items:center;justify-content:center;font-size:11.5px;color:var(--ink);white-space:nowrap;overflow:hidden;transition:background .2s}
-  .traka.ovde{background:color-mix(in srgb,var(--band) 55%,transparent);font-weight:600}
-  .crte{position:relative;height:18px;font:11px/1 var(--mono);color:var(--muted)}
-  .crte span{position:absolute;top:4px;transform:translateX(-50%)} .crte span:first-child{transform:none} .crte span:last-child{transform:translateX(-100%)}
   .prekidaci{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 6px}
   .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
   .seg button{background:transparent;border:0;padding:7px 14px;font:inherit;font-size:13.5px;color:var(--ink);cursor:pointer}
   .seg button[aria-pressed="true"]{background:var(--p);color:var(--p-text);font-weight:600}
-  .chk{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;color:var(--ink);cursor:pointer}
   .nap{color:var(--muted);font-size:13px;margin:8px 0 0}
   .redovi{display:flex;flex-direction:column;gap:10px}
   .red{border:1px solid var(--line);border-radius:6px;padding:12px 14px;display:grid;grid-template-columns:200px minmax(0,1fr) auto;gap:4px 14px;align-items:center;transition:border-color .2s,box-shadow .2s}
@@ -91,7 +85,7 @@
   .zbir p{margin:0}
   .btn{display:inline-block;background:var(--p);color:var(--p-text);text-decoration:none;padding:10px 16px;border-radius:4px;font-weight:600;font-size:14px}
   .btn:hover{background:var(--p2);color:var(--p-text)}
-  /* пакети */
+  /* нивои цене */
   .paketi{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
   .paket{border:1px solid var(--line);border-top:4px solid var(--band);border-radius:6px;padding:20px;display:flex;flex-direction:column}
   .paket h3{margin:0;font:700 20px/1.2 var(--serif)} .paket .za{color:var(--muted);font-size:13.5px;margin:2px 0 12px}
@@ -125,7 +119,7 @@
     </div>
   </div>
   <h1>Цене Образац<span class="plus">+</span></h1>
-  <p>Плаћа се по броју корисника – рачунара на којима канцеларија ради у програму. Месечна претплата, или годишње уз два месеца бесплатно; кључ се уноси једном. Пробна верзија је бесплатна: 14 дана или 30 штампи.</p>
+  <p>Плаћа се по кључу, а један кључ ради на једном рачунару. Што више кључева узмете, цена по кључу је нижа. Месечна претплата, или годишње уз два месеца бесплатно. Пробна верзија је бесплатна: 14 дана или 30 штампи.</p>
   <p class="pdv-hero">Цене су у еврима, а плаћа се у динарима по средњем курсу НБС на дан предрачуна. Без ПДВ-а: Betania Tech тренутно није у систему ПДВ-а, <b>а и ако уђе, цена остаје иста</b> – износ из калкулатора је коначан. <b>Оснивачка цена:</b> за све који почну сада остаје иста најмање 12 месеци.</p>
 </div>
 
@@ -134,158 +128,129 @@
   <div class="calc">
     <div>
       <div class="eyebrow">Калкулатор</div>
-      <h2 style="font:700 22px/1.25 var(--serif);margin:0">Колико људи у канцеларији ради у програму?</h2>
+      <h2 style="font:700 22px/1.25 var(--serif);margin:0">На колико рачунара вам треба Образац+?</h2>
       <div class="figura">
-        <input id="broj" type="number" inputmode="numeric" min="1" max="500" step="1" value="4" aria-label="Број корисника">
-        <span class="jed" id="jed">корисника</span>
+        <input id="broj" type="number" inputmode="numeric" min="1" max="500" step="1" value="1" aria-label="Број кључева">
+        <span class="jed" id="jed">кључ</span>
       </div>
-      <input id="klizac" type="range" min="1" max="30" step="1" value="4" aria-label="Број корисника">
-      <div class="lestvica" id="lestvica" aria-hidden="true"></div>
-      <div class="crte" id="crte" aria-hidden="true"></div>
-      <p class="nap" style="margin-top:2px">Трака показује где је који пакет најповољнији.</p>
+      <input id="klizac" type="range" min="1" max="30" step="1" value="1" aria-label="Број кључева">
       <div class="prekidaci">
         <div class="seg" role="group" aria-label="Плаћање">
           <button type="button" data-period="mesec" aria-pressed="true">Месечно</button><button type="button" data-period="godina" aria-pressed="false">Годишње · 2 месеца гратис</button>
         </div>
-        <label class="chk"><input type="checkbox" id="pripravnik"> адвокатски приправник (Соло −50%)</label>
       </div>
-      <p class="nap">Корисник = рачунар на коме ради Образац+ (особа са лаптопом и рачунаром у канцеларији у пакету Соло рачуна се једном). Цене су у еврима, без ПДВ-а; плаћа се у динарима по средњем курсу НБС на дан предрачуна (динари овде: курс од <span id="kurs-dan"></span>). <b>Betania Tech тренутно није у систему ПДВ-а, а и ако уђе, цена остаје иста – износ из калкулатора је коначан.</b></p>
+      <p class="nap">Један кључ = један рачунар на коме ради Образац+; лаптоп се рачуна као посебан рачунар. Цена по кључу зависи од тога колико кључева узимате и важи за све ваше кључеве. Цене су у еврима, без ПДВ-а; плаћа се у динарима по средњем курсу НБС на дан предрачуна (динари овде: курс од <span id="kurs-dan"></span>). <b>Betania Tech тренутно није у систему ПДВ-а, а и ако уђе, цена остаје иста – износ из калкулатора је коначан.</b></p>
     </div>
     <div class="redovi" id="redovi"></div>
   </div>
   <div class="zbir" id="zbir" style="margin-top:16px"></div>
+  <p class="nap" style="margin-top:12px">Нисте сигурни колико кључева вам треба, или тражите већи број? <a id="javite" href="mailto:hello@betania.io">Јавите нам се</a> и напишите за колико рачунара тражите – послаћемо понуду.</p>
 </section>
 
 <section>
-  <h2>Пакети</h2>
+  <h2>Цена по кључу</h2>
   <div class="paketi" id="paketi"></div>
 </section>
 
 <section>
   <h2>Нови шаблони и подршка</h2>
-  <p style="margin-top:0">Треба вам документ којег нема међу шаблонима? У програму кликните <b>„✉ Затражи шаблон“</b> – направимо га, а стиже свим корисницима у следећем ажурирању. <b>Нове шаблоне не наплаћујемо</b>: израда шаблона, исправке и подршка укључени су у цену сваког пакета.</p>
+  <p style="margin-top:0">Треба вам документ којег нема међу шаблонима? У програму кликните <b>„✉ Затражи шаблон“</b> – направимо га, а стиже свим корисницима у следећем ажурирању. <b>Нове шаблоне не наплаћујемо</b>: израда шаблона, исправке и подршка укључени су у цену сваког кључа.</p>
 </section>
 
 <section>
   <h2>Како се купује</h2>
   <ol class="koraci">
     <li>Инсталирајте програм са <a href="./">странице за преузимање</a> и пробајте га – 14 дана или 30 штампи, без обавезе.</li>
-    <li>Изаберите пакет и плаћање у калкулатору и кликните „Затражи предрачун“ (или у програму: <b>Подршка → Лиценца и куповина</b>).</li>
+    <li>Изаберите број кључева и плаћање у калкулатору и кликните „Затражи предрачун“ (или у програму: <b>Подршка → Лиценца и куповина</b>).</li>
     <li>Предрачун стиже на вашу е-пошту, у динарима по средњем курсу НБС на дан предрачуна; уплата на рачун Betania Tech – уговор се не потписује. Цене су без ПДВ-а; Betania Tech тренутно није у систему ПДВ-а, а ако уђе, цена остаје иста.</li>
-    <li>Претплатни кључ стиже мејлом. <b>Уноси се једном</b> (Подешавања → Лиценца) – канцеларија добија администраторски кључ и кориснички за цело особље.</li>
+    <li>Кључ стиже мејлом и <b>уноси се једном</b> (Подешавања → Лиценца). Ради на онолико рачунара колико сте кључева платили; фирма са више рачунара добија кључ организације – администраторски и кориснички за особље.</li>
     <li>Претплата се продужава <b>само уплатом</b> по следећем предрачуну, месечно или годишње – нови кључ не треба. Програм сам види продужење при следећој провери.</li>
   </ol>
-  <p class="note">Програм проверава претплату при покретању и на неколико сати и <b>ради без интернета до 14 дана</b> од последње провере. AI помоћник и AI претрага шаблона раде уз интернет; дневни број позива зависи од пакета.</p>
+  <p class="note">Програм проверава претплату при покретању и на неколико сати и <b>ради без интернета до 14 дана</b> од последње провере. AI помоћник и AI претрага шаблона раде уз интернет; дневни број позива зависи од броја кључева.</p>
 </section>
 
 <section>
   <h2>Честа питања</h2>
-  <details><summary>Шта је „корисник“?</summary>
-    <p>Рачунар на коме ради Образац+. Сваки рачунар се при уносу кључа пријави као један корисник. Кад су сва места у пакету заузета, нови рачунар се не активира – <b>администратор канцеларије у програму (Подешавања → Лиценца) види списак рачунара и ослободи стари</b>, нпр. кад замените рачунар. У пакету Соло лаптоп исте особе не рачуна се посебно.</p></details>
+  <details><summary>Шта је „кључ“?</summary>
+    <p>Претплата за један рачунар. Рачунар се при уносу кључа пријави и заузме једно место. Лаптоп се рачуна као посебан рачунар, и кад га користи иста особа.</p></details>
+  <details><summary>Могу ли исти кључ да унесем на више рачунара?</summary>
+    <p>Само на онолико рачунара колико сте кључева платили. Кад су сва места заузета, <b>нови рачунар се не активира</b>. Кад мењате рачунар, стари ослободите у програму (Подешавања → Лиценца) – у фирми то ради администратор – или нам пишите.</p></details>
+  <details><summary>Како се рачуна цена за више кључева?</summary>
+    <p>Један кључ је 8,50 € месечно. Од два до пет кључева цена је 7,50 € по кључу, а за шест и више 7 € по кључу – нижа цена важи за све ваше кључеве, не само за додатне. Годишње плаћање је десет месеци уместо дванаест.</p></details>
   <details><summary>Шта ако нема интернета?</summary>
     <p>Програм ради као и обично до 14 дана од последње успешне провере претплате; штампа и чување докумената не траже интернет. Чим се веза врати, провера иде сама. Без интернета не раде само AI помоћник и слање поруке подршци.</p></details>
   <details><summary>Шта се дешава кад претплата истекне?</summary>
     <p>Програм ради још 7 дана уз упозорење, а затим се закључавају штампа и чување (преглед докумената остаје). Чим уплата легне, програм се откључа при следећој провери – нови кључ не треба.</p></details>
-  <details><summary>Како да променим пакет или број рачунара?</summary>
-    <p>Пишите нам из програма (<b>Подршка → Лиценца и куповина</b>) или на <a href="mailto:hello@betania.io">hello@betania.io</a>. Промена важи на свим рачунарима канцеларије при следећој провери, са истим кључем; разлика се обрачунава на следећем предрачуну.</p></details>
+  <details><summary>Како да променим број кључева?</summary>
+    <p>Пишите нам из програма (<b>Подршка → Лиценца и куповина</b>) или на <a href="mailto:hello@betania.io">hello@betania.io</a>. Промена важи на свим вашим рачунарима при следећој провери, са истим кључем; цена по кључу се рачуна према новом броју, а разлика се обрачунава на следећем предрачуну.</p></details>
   <details><summary>Шта са подацима странака?</summary>
-    <p>Ништа од личних података странака не стиже на наш сервер, а програм их чува само ако сами укључите евиденцију издатих докумената (остаје на вашем рачунару). Провера претплате шаље само кључ и насумичну ознаку рачунара; преглед рада канцеларије нема ниједан податак о физичком лицу. AI помоћник пре слања замени имена, ЈМБГ и адресе ознакама.</p></details>
+    <p>Ништа од личних података странака не стиже на наш сервер, а програм их чува само ако сами укључите евиденцију издатих докумената (остаје на вашем рачунару). Провера претплате шаље само кључ и насумичну ознаку рачунара; преглед рада фирме нема ниједан податак о физичком лицу. AI помоћник пре слања замени имена, ЈМБГ и адресе ознакама.</p></details>
   <details><summary>Да ли постојећи кључеви и даље важе?</summary>
-    <p>Да. Кључ са датумом важења ради као и до сада, без провере преко интернета, до датума уписаног у њему.</p></details>
+    <p>Да. Кључ са датумом важења ради као и до сада, без провере преко интернета, до датума уписаног у њему. Претплата започета по ранијем ценовнику задржава своју цену најмање 12 месеци од почетка.</p></details>
 </section>
 </main>
 
 <footer><img src="betania-wide.svg" alt="Betania">Образац+ v1.3.2 · © Betania · <a href="mailto:hello@betania.io">hello@betania.io</a></footer>
 
 <script>
-// Цене и правила – једино место које се мења. У еврима (Милан, 10. 11. 2026): Соло 10 €, остали пакети у истом
-// односу као раније динарске цене (1.290 → 10 €), заокружено на 5 центи. 17. 11. 2026 (Милан): све цене ниже за 15 %
-// (Соло 8,50 €; Канцеларија 23 € + 4,55 €; Велика 52,65 € + 3,25 €), исто заокруживање. Плаћа се у динарима по средњем курсу НБС на дан
-// предрачуна; KURS је само за приказ („≈ … дин“) и мења се кад хоћемо свежији пример.
-// 18. 11. 2026 (Милан): нови шаблони на захтев се НЕ наплаћују – подршка је укључена у цену сваког пакета.
+// Цене и правила – једино место које се мења. 2. 12. 2026 (Милан): нема више пакета – плаћа се по кључу, а један кључ
+// ради на једном рачунару: 1 кључ 8,50 €, од 2 до 5 кључева 7,50 € по кључу, 6 и више 7 € по кључу. Цена нивоа важи
+// за све кључеве купца. Годишње = 10 месеци. Плаћа се у динарима по
+// средњем курсу НБС на дан предрачуна; KURS је само за приказ („≈ … дин“) и мења се кад хоћемо свежији пример.
+// Нови шаблони на захтев се не наплаћују – подршка је укључена у цену (Милан, 18. 11. 2026).
 const KURS = 117.6305, KURS_DAN = '10. 11. 2026.';   // средњи курс НБС, курсна листа бр. 215
-const PAKETI = [
-  { id: 'solo', naziv: 'Соло', za: 'један корисник – адвокат, приправник, предузетник', boja: '--solo',
-    mesec: 8.5, ukljuceno: 1, poKorisniku: 8.5, ai: '50 дневно по кориснику', org: false, podrska: 'мејл' },
-  { id: 'kanc', naziv: 'Канцеларија', za: 'канцеларија, агенција или фирма', boja: '--kanc',
-    mesec: 23, ukljuceno: 5, poKorisniku: 4.55, ai: '200 дневно', org: true, podrska: 'мејл' },
-  { id: 'velika', naziv: 'Велика канцеларија', za: 'јавни бележник, већа канцеларија или фирма', boja: '--velika',
-    mesec: 52.65, ukljuceno: 15, poKorisniku: 3.25, ai: '600 дневно', org: true, podrska: 'исти радни дан + помоћ при инсталацији' },
+const NIVOI = [
+  { od: 1, do: 1, cena: 8.5, naziv: '1 кључ', za: 'један рачунар', boja: '--solo', primer: 1, org: false },
+  { od: 2, do: 5, cena: 7.5, naziv: '2–5 кључева', za: 'мања фирма, агенција или канцеларија', boja: '--kanc', primer: 3, org: true },
+  { od: 6, do: null, cena: 7, naziv: '6 и више кључева', za: 'већа фирма или више пословница', boja: '--velika', primer: 10, org: true },
 ];
 const GODISNJE_MESECI = 10;          // годишње = 10 месеци (2 гратис)
-const PRIPRAVNIK = 0.5;              // Соло за адвокатског приправника
+const AI_PO_KLJUCU = 50;             // AI позива дневно по кључу
 const SLIDER_MAX = 30, RUCNO_MAX = 500;
 const KONTAKT = 'hello@betania.io';
 
 const $ = s => document.querySelector(s);
 const cent = n => Math.round(n * 100) / 100;
-const eur = n => { const c = cent(n); return c.toLocaleString('sr-RS', { minimumFractionDigits: Number.isInteger(c) ? 0 : 2, maximumFractionDigits: 2 }) + '\u00a0€'; };   // неломљиви размак: број и валута у истом реду
-const din = n => Math.round(cent(n) * KURS).toLocaleString('sr-RS') + '\u00a0дин';
-const kor = n => n + ' ' + (n % 10 === 1 && n % 100 !== 11 ? 'корисник' : 'корисника');
-let broj = 4, period = 'mesec';
+const eur = n => { const c = cent(n); return c.toLocaleString('sr-RS', { minimumFractionDigits: Number.isInteger(c) ? 0 : 2, maximumFractionDigits: 2 }) + ' €'; };   // неломљиви размак: број и валута у истом реду
+const din = n => Math.round(cent(n) * KURS).toLocaleString('sr-RS') + ' дин';
+const rec = n => { const j = n % 10, d = n % 100; return j === 1 && d !== 11 ? 'кључ' : (j >= 2 && j <= 4 && !(d >= 12 && d <= 14) ? 'кључа' : 'кључева'); };
+const klj = n => n + ' ' + rec(n);
+let broj = 1, period = 'mesec';
 
-function mesecno(p, n, pripravnik){
-  if (p.id === 'solo') return p.poKorisniku * n * (pripravnik ? PRIPRAVNIK : 1);
-  return p.mesec + Math.max(0, n - p.ukljuceno) * p.poKorisniku;
-}
+const nivo = n => NIVOI.find(x => n >= x.od && (x.do === null || n <= x.do));
+const mesecno = n => nivo(n).cena * n;
 const zaPeriod = m => period === 'godina' ? m * GODISNJE_MESECI : m;
-const pripr = () => $('#pripravnik').checked;
-function najbolji(n){
-  let b = PAKETI[0];
-  for (const p of PAKETI) if (cent(mesecno(p, n, pripr())) < cent(mesecno(b, n, pripr()))) b = p;
-  return b;
-}
-function formula(p, n){
-  if (p.id === 'solo') return `${eur(p.poKorisniku)} × ${kor(n)}${pripr() ? ' × 50% (приправник)' : ''}` + (period === 'godina' ? ` × ${GODISNJE_MESECI} месеци` : ' месечно');
-  const visak = Math.max(0, n - p.ukljuceno);
-  return `${eur(p.mesec)} (укључено ${kor(p.ukljuceno)})` + (visak ? ` + ${visak} × ${eur(p.poKorisniku)}` : '') + (period === 'godina' ? ` × ${GODISNJE_MESECI} месеци` : ' месечно');
-}
-function opseg(p){                    // где је пакет најповољнији (за натпис у реду)
-  const runs = []; let od = null;
-  for (let n = 1; n <= 200; n++) { const da = najbolji(n).id === p.id;
-    if (da && od === null) od = n; if (!da && od !== null) { runs.push([od, n - 1]); od = null; } }
-  if (od !== null) runs.push([od, null]);
-  if (!runs.length) return 'никад најповољнији';
-  return 'најповољнији ' + runs.map(([a, b]) => b === null ? `од ${a}` : a === b ? `за ${a}` : `${a}–${b}`).join(', ') + ' корисника';
-}
 
 function crtaj(){
   const max = Math.max(SLIDER_MAX, Math.ceil(broj / 10) * 10);
   const k = $('#klizac'); k.max = max; k.value = Math.min(broj, max);
   unos.style.width = (String(unos.value || broj).length + 0.4) + 'ch';      // велики број је поље – ширина по садржају
-  $('#jed').textContent = (broj % 10 === 1 && broj % 100 !== 11 ? 'корисник' : 'корисника');
-  // лествица: најповољнији пакет по броју корисника
-  const trake = []; let pocetak = 1, tekuci = najbolji(1);
-  for (let n = 2; n <= max + 1; n++) { const b = n <= max ? najbolji(n) : null;
-    if (!b || b.id !== tekuci.id) { trake.push([tekuci, pocetak, n - 1]); pocetak = n; tekuci = b; } }
-  const best = najbolji(broj);
-  $('#lestvica').innerHTML = trake.map(([p, a, b]) => `<div class="traka ${broj >= a && broj <= b ? 'ovde' : ''}" style="--band:var(${p.boja});width:${(b - a + 1) / max * 100}%">${p.naziv}</div>`).join('');
-  const crte = [1, ...trake.slice(1).map(t => t[1]), max].filter((v, i, a) => a.indexOf(v) === i);
-  $('#crte').innerHTML = crte.map(v => `<span style="left:${(v - 1) / (max - 1) * 100}%">${v}</span>`).join('');
-  // редови пакета
-  const ceneP = PAKETI.map(p => cent(zaPeriod(mesecno(p, broj, pripr()))));
-  const najmanja = Math.min(...ceneP), najveca = Math.max(...ceneP);
-  $('#redovi').innerHTML = PAKETI.map((p, i) => { const c = ceneP[i], razlika = c - najmanja, hot = p.id === best.id;
-    return `<div class="red ${hot ? 'najbolji' : ''}" style="--band:var(${p.boja})">
-      <div><b><i></i>${p.naziv}</b><small>${opseg(p)}</small></div>
-      <div class="stub"><div style="width:${Math.max(3, c / najveca * 100)}%"></div></div>
-      <div class="cena">${eur(c)}<small>${period === 'godina' ? 'годишње' : 'месечно'} · ≈\u00a0${din(c)}${razlika > 0 ? ` · +${eur(razlika)}` : ''}</small></div>
-      <div class="formula">${hot ? '<span class="oznaka">најповољније · </span>' : ''}${formula(p, broj)}${!p.org && broj > 1 ? ' · без кључа организације' : ''}</div></div>`; }).join('');
+  $('#jed').textContent = rec(broj);
+  const moj = nivo(broj), god = period === 'godina', per = god ? 'годишње' : 'месечно';
+  const poKljucu = zaPeriod(moj.cena), ukupno = zaPeriod(mesecno(broj));
+  // нивои цене: који важи за изабрани број кључева
+  $('#redovi').innerHTML = NIVOI.map(x => { const hot = x === moj, c = zaPeriod(x.cena);
+    const opis = hot ? `<span class="oznaka">ваша цена · </span>${broj > 1 ? `${broj} × ${eur(c)} = ` : ''}<strong>${eur(ukupno)}</strong> ${per}`
+      : broj < x.od ? `још ${klj(x.od - broj)} до ове цене` : 'за мањи број кључева';
+    return `<div class="red ${hot ? 'najbolji' : ''}" style="--band:var(${x.boja})">
+      <div><b><i></i>${x.naziv}</b><small>${x.za}</small></div>
+      <div class="stub"><div style="width:${x.cena / NIVOI[0].cena * 100}%"></div></div>
+      <div class="cena">${eur(c)}<small>по кључу ${per} · ≈ ${din(c)}</small></div>
+      <div class="formula">${opis}</div></div>`; }).join('');
   // збир и предрачун
-  const c = zaPeriod(mesecno(best, broj, pripr()));
-  const tekst = `Пакет: ${best.naziv}\nКорисника: ${broj}\nПлаћање: ${period === 'godina' ? 'годишње' : 'месечно'}${pripr() && best.id === 'solo' ? '\nАдвокатски приправник (попуст 50%)' : ''}\nИзнос по калкулатору: ${eur(c)} ${period === 'godina' ? 'годишње' : 'месечно'} (≈ ${din(c)} по курсу од ${KURS_DAN}; предрачун у динарима по средњем курсу НБС на дан издавања), без ПДВ-а (Betania Tech није у систему ПДВ-а)\n\nПодаци за предрачун (назив, адреса, ПИБ, матични број):\n`;
-  $('#zbir').innerHTML = `<p>За <b>${kor(broj)}</b> најповољнији је пакет <b>${best.naziv}</b>: <b>${eur(c)}</b> ${period === 'godina' ? 'годишње' : 'месечно'} (≈ ${din(c)})${period === 'godina' ? `, ≈ ${eur(c / 12)} месечно` : ` · годишње би било ${eur(mesecno(best, broj, pripr()) * GODISNJE_MESECI)}`}.<br><small>Без ПДВ-а – Betania Tech није у систему ПДВ-а, а ако уђе, цена остаје иста. Динари по курсу од ${KURS_DAN}; предрачун иде по курсу на дан издавања.</small></p>
-    <a class="btn" href="mailto:${KONTAKT}?subject=${encodeURIComponent('Предрачун – Образац+ ' + best.naziv)}&body=${encodeURIComponent(tekst)}">Затражи предрачун</a>`;
-  // картице пакета
-  $('#paketi').innerHTML = PAKETI.map(p => { const m = p.id === 'solo' ? p.poKorisniku : p.mesec;
-    return `<div class="paket" style="--band:var(${p.boja})"><h3>${p.naziv}</h3><div class="za">${p.za}</div>
-      <div class="iznos">${eur(m)} <small>/ месечно${p.id === 'solo' ? ' по кориснику' : ''}</small></div>
-      <div class="god">≈ ${din(m)} месечно · годишње ${eur(m * GODISNJE_MESECI)}${p.id === 'solo' ? ' по кориснику' : ''}</div>
-      <ul>${p.id === 'solo' ? '<li>1 корисник (+ лаптоп исте особе)</li>' : `<li>укључено ${kor(p.ukljuceno)}, сваки следећи ${eur(p.poKorisniku)} месечно</li>`}
-        <li>сви шаблони, PDF и Word, ажурирања</li><li>AI помоћник и AI претрага: ${p.ai}</li>
-        <li class="${p.org ? '' : 'ne'}">кључ организације: администратор + особље, преглед рада, адреса и подножје за све рачунаре</li>
+  const tekst = `Кључева (рачунара): ${broj}\nПлаћање: ${per}\nЦена по кључу: ${eur(poKljucu)} ${per}\nИзнос по калкулатору: ${eur(ukupno)} ${per} (≈ ${din(ukupno)} по курсу од ${KURS_DAN}; предрачун у динарима по средњем курсу НБС на дан издавања), без ПДВ-а (Betania Tech није у систему ПДВ-а)\n\nДелатност:\nПодаци за предрачун (назив, адреса, ПИБ, матични број):\n`;
+  $('#zbir').innerHTML = `<p>За <b>${klj(broj)}</b>: ${broj > 1 ? `${broj} × ${eur(poKljucu)} = ` : ''}<b>${eur(ukupno)}</b> ${per} (≈ ${din(ukupno)})${god ? `, ≈ ${eur(ukupno / 12)} месечно` : ` · годишње би било ${eur(mesecno(broj) * GODISNJE_MESECI)}`}.<br><small>Без ПДВ-а – Betania Tech није у систему ПДВ-а, а ако уђе, цена остаје иста. Динари по курсу од ${KURS_DAN}; предрачун иде по курсу на дан издавања.</small></p>
+    <a class="btn" href="mailto:${KONTAKT}?subject=${encodeURIComponent('Предрачун – Образац+ · ' + klj(broj))}&body=${encodeURIComponent(tekst)}">Затражи предрачун</a>`;
+  // картице нивоа
+  $('#paketi').innerHTML = NIVOI.map(x => { const vise = x.od > 1;
+    return `<div class="paket" style="--band:var(${x.boja})"><h3>${x.naziv}</h3><div class="za">${x.za}</div>
+      <div class="iznos">${eur(x.cena)} <small>/ месечно${vise ? ' по кључу' : ''}</small></div>
+      <div class="god">≈ ${din(x.cena)} месечно · годишње ${eur(x.cena * GODISNJE_MESECI)}${vise ? ` по кључу · нпр. ${klj(x.primer)}: ${eur(x.cena * x.primer)} месечно` : ''}</div>
+      <ul><li>један кључ ради на једном рачунару</li>
+        <li>сви шаблони, PDF и Word, ажурирања</li><li>AI помоћник и AI претрага: ${AI_PO_KLJUCU} позива дневно по кључу</li>
+        <li class="${x.org ? '' : 'ne'}">кључ организације: администратор + особље, преглед рада, адреса и подножје за све рачунаре</li>
         <li>нови шаблони на захтев – без доплате</li>
-        <li>подршка укључена у цену: ${p.podrska}</li>${p.id === 'solo' ? '<li>адвокатски приправник: 50% попуста</li>' : ''}</ul></div>`; }).join('');
+        <li>подршка укључена у цену</li></ul></div>`; }).join('');
 }
 
 const unos = $('#broj');
@@ -293,10 +258,10 @@ unos.addEventListener('input', () => { unos.style.width = (Math.max(1, unos.valu
 unos.addEventListener('blur', () => { unos.value = broj; });
 unos.addEventListener('focus', () => unos.select());
 $('#klizac').addEventListener('input', e => { broj = Number(e.target.value); unos.value = broj; crtaj(); });
-$('#pripravnik').addEventListener('change', crtaj);
 document.querySelectorAll('[data-period]').forEach(b => b.addEventListener('click', () => {
   period = b.dataset.period; document.querySelectorAll('[data-period]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); crtaj(); }));
 $('#kurs-dan').textContent = KURS_DAN;
+$('#javite').href = `mailto:${KONTAKT}?subject=${encodeURIComponent('Образац+ – понуда')}&body=${encodeURIComponent('Број рачунара за које тражимо Образац+:\nДелатност:\nНазив фирме и место:\n')}`;
 crtaj();
 </script>
 <script>
