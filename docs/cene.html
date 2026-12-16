@@ -91,6 +91,7 @@
   .paket h3{margin:0;font:700 20px/1.2 var(--serif)} .paket .za{color:var(--muted);font-size:13.5px;margin:2px 0 12px}
   .paket .iznos{font:700 28px/1.1 var(--serif)} .paket .iznos small{font:400 13px var(--sans);color:var(--muted)}
   .paket .god{color:var(--muted);font-size:13px;margin:2px 0 12px}
+  .ai-cene{margin:0 0 16px;padding-left:18px;font-size:15px} .ai-cene li{margin:3px 0}
   .paket ul{margin:0;padding-left:18px;font-size:14px} .paket li{margin:4px 0} .paket li.ne{color:var(--muted);list-style:'–  '}
   table.t{width:100%;border-collapse:collapse;font-size:14px} .t td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top} .t td:last-child{text-align:right;white-space:nowrap}
   .koraci{counter-reset:k;list-style:none;padding:0;margin:0} .koraci li{counter-increment:k;padding-left:34px;position:relative;margin:10px 0}
@@ -153,10 +154,11 @@
 </section>
 
 <section id="ai-dopuna">
-  <h2>AI допуна – кад затреба више</h2>
-  <p style="margin-top:0">У цену сваког кључа улази <b><span class="ai-dnevno"></span> AI позива дневно</b> („Среди правнички“, „Исправи грешке“ и AI претрага шаблона). Ако вам неког дана затреба више, узмите допуну: позиви из допуне <b>не истичу</b> на крају месеца, троше се тек кад потрошите дневни број и важе за све ваше кључеве.</p>
+  <h2>AI – у цени, а преко тога по потрошњи</h2>
+  <p style="margin-top:0">У цену сваког кључа улази <b><span class="ai-dnevno"></span> AI позива дневно</b> („Среди правнички“, „Исправи грешке“ и AI претрага шаблона) и <b><span class="ai-ukljuceno"></span> AI кредита месечно</b>. Преко тога AI се плаћа <b>по стварној потрошњи</b>, из AI кредита – колико је који корак коштао, програм пише испод сваког предлога.</p>
+  <ul class="ai-cene" id="aiCene"></ul>
   <div class="paketi" id="dopune"></div>
-  <p class="nap">Допуна се плаћа једном, по предрачуну, и важи док траје претплата. У програму се тражи из Подешавања → Лиценца → „AI допуна“; стање допуне се види на истом месту.</p>
+  <p class="nap">Кредит се плаћа једном, по предрачуну, и не истиче. Прво се троши кредит који је у цени кључа (не преноси се у следећи месец), па купљени. <b>Месечни плафон</b> (15 €, мења га администратор у програму) чува од неочекиване потрошње: кад се достигне, AI стаје до првог у месецу. Стање, потрошња овог месеца и плафон су у Подешавања → Лиценца → „AI кредит“; допуна се тражи дугметом „AI допуна“. Ранија допуна у позивима прешла је у кредит по 0,04 € за позив. Цене појединих корака су оквирне – зависе од дужине текста.</p>
 </section>
 
 <section>
@@ -173,7 +175,7 @@
     <li>Кључ стиже мејлом и <b>уноси се једном</b> (Подешавања → Лиценца). Ради на онолико рачунара колико сте кључева платили; фирма са више рачунара добија кључ организације – администраторски и кориснички за особље.</li>
     <li>Претплата се продужава <b>само уплатом</b> по следећем предрачуну, месечно или годишње – нови кључ не треба. Програм сам види продужење при следећој провери.</li>
   </ol>
-  <p class="note">Програм проверава претплату при покретању и на неколико сати и <b>ради без интернета до 14 дана</b> од последње провере. AI помоћник и AI претрага шаблона раде уз интернет; дневни број позива зависи од броја кључева.</p>
+  <p class="note">Програм проверава претплату при покретању и на неколико сати и <b>ради без интернета до 14 дана</b> од последње провере. AI помоћник и AI претрага шаблона раде уз интернет; бесплатни дневни позиви и AI кредит у цени зависе од броја кључева.</p>
 </section>
 
 <section>
@@ -189,7 +191,9 @@
   <details><summary>Како се рачуна цена за више кључева?</summary>
     <p>Један кључ је 8,50 € месечно. Од два до пет кључева цена је 7,50 € по кључу, а за шест и више 7 € по кључу – нижа цена важи за све ваше кључеве, не само за додатне. Годишње плаћање је десет месеци уместо дванаест.</p></details>
   <details><summary>Шта ако потрошим AI позиве за тај дан?</summary>
-    <p>Сутрадан их поново имате – дневни број се обнавља сам. Ако вам треба одмах, <a href="#ai-dopuna">AI допуна</a> додаје позиве који се троше само преко дневног броја и не истичу. Све остало у програму ради и без AI помоћника.</p></details>
+    <p>AI ради даље из AI кредита: 1 € месечно по кључу је већ у цени, а више додаје <a href="#ai-dopuna">AI допуна</a> – плаћа се само оно што се стварно потроши. Бесплатни дневни позиви се сутрадан обнављају сами. Све остало у програму ради и без AI помоћника.</p></details>
+  <details><summary>Колико AI може да ме кошта?</summary>
+    <p>Највише онолико колико сте уплатили – кредит се плаћа унапред, нема накнадних рачуна. Уз то постоји месечни плафон (15 €, администратор га мења у програму): кад се достигне, AI стаје до првог у месецу, а на 80 % програм упозори. Испод сваког AI предлога пише шта је корак коштао.</p></details>
   <details><summary>Шта ако нема интернета?</summary>
     <p>Програм ради као и обично до 14 дана од последње успешне провере претплате; штампа и чување докумената не траже интернет. Чим се веза врати, провера иде сама. Без интернета не раде само AI помоћник и слање поруке подршци.</p></details>
   <details><summary>Шта се дешава кад претплата истекне?</summary>
@@ -218,11 +222,18 @@ const NIVOI = [
   { od: 6, do: null, cena: 7, naziv: '6 и више кључева', za: 'већа фирма или више пословница', boja: '--velika', primer: 10, org: true },
 ];
 const GODISNJE_MESECI = 10;          // годишње = 10 месеци (2 гратис)
-const AI_PO_KLJUCU = 50;             // AI позива дневно по кључу
-// AI допуна (Милан, 2. 12. 2026: „пакет за додатне AI“): унапред плаћени позиви преко дневног броја – не истичу.
+const AI_PO_KLJUCU = 50;             // бесплатних AI позива дневно по кључу
+// AI по потрошњи (15. 12. 2026): преко бесплатних дневних позива AI се плаћа из кредита у еврима – 1 € месечно по
+// кључу је у цени, више се купује (AI допуна, не истиче). Цене корака су оквирне (трошак модела × множилац на централи).
+const AI_UKLJUCENO = 1;              // € AI кредита месечно по кључу, у цени
+const AI_PRIMERI = [
+  { radnja: '„Среди правнички“ (пасус текста)', cena: 0.04 },
+  { radnja: '„Исправи грешке“', cena: 0.002 },
+  { radnja: 'AI претрага шаблона', cena: 0.005 },
+];
 const AI_DOPUNE = [
-  { poziva: 250, cena: 10, naziv: 'Допуна 250', za: 'за повремено већи посао', boja: '--solo' },
-  { poziva: 1000, cena: 30, naziv: 'Допуна 1.000', za: 'најповољније по позиву', boja: '--velika' },
+  { cena: 10, naziv: 'Допуна 10 €', za: 'за повремено већи посао', boja: '--solo' },
+  { cena: 30, naziv: 'Допуна 30 €', za: 'за више рачунара или свакодневни AI', boja: '--velika' },
 ];
 const SLIDER_MAX = 30, RUCNO_MAX = 500;
 const KONTAKT = 'hello@betania.io';
@@ -280,14 +291,18 @@ document.querySelectorAll('[data-period]').forEach(b => b.addEventListener('clic
   period = b.dataset.period; document.querySelectorAll('[data-period]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); crtaj(); }));
 $('#kurs-dan').textContent = KURS_DAN;
 document.querySelectorAll('.ai-dnevno').forEach(e => { e.textContent = AI_PO_KLJUCU; });
-$('#dopune').innerHTML = AI_DOPUNE.map(x => { const broj = x.poziva.toLocaleString('sr-RS');
-  const tekst = `Желимо AI допуну: ${broj} позива (${eur(x.cena)}).\nНазив фирме и место:\nКључ је издат на име:\n`;
+document.querySelectorAll('.ai-ukljuceno').forEach(e => { e.textContent = eur(AI_UKLJUCENO); });
+const sitno = n => n.toLocaleString('sr-RS', { maximumFractionDigits: 3 }) + '\u00a0€';
+$('#aiCene').innerHTML = AI_PRIMERI.map(x => `<li>${x.radnja}: око <b>${sitno(x.cena)}</b></li>`).join('');
+$('#dopune').innerHTML = AI_DOPUNE.map(x => {
+  const tekst = `Желимо AI допуну: ${eur(x.cena)} кредита.\nНазив фирме и место:\nКључ је издат на име:\n`;
+  const sredi = Math.floor(x.cena / AI_PRIMERI[0].cena).toLocaleString('sr-RS');
   return `<div class="paket" style="--band:var(${x.boja})"><h3>${x.naziv}</h3><div class="za">${x.za}</div>
-    <div class="iznos">${eur(x.cena)} <small>/ ${broj} позива</small></div>
-    <div class="god">≈ ${din(x.cena)} · ${(x.cena / x.poziva * 100).toLocaleString('sr-RS', { maximumFractionDigits: 1 })} цента по позиву</div>
-    <ul><li>троши се тек кад потрошите ${AI_PO_KLJUCU} позива тог дана</li><li>не истиче на крају месеца</li>
+    <div class="iznos">${eur(x.cena)} <small>AI кредита</small></div>
+    <div class="god">≈ ${din(x.cena)} · око ${sredi} × „Среди правнички“</div>
+    <ul><li>троши се тек преко бесплатних ${AI_PO_KLJUCU} позива дневно и кредита из цене кључа</li><li>не истиче</li>
       <li>важи за све ваше кључеве</li></ul>
-    <p style="margin:14px 0 0"><a class="btn" href="mailto:${KONTAKT}?subject=${encodeURIComponent('AI допуна – Образац+ · ' + broj + ' позива')}&body=${encodeURIComponent(tekst)}">Затражи допуну</a></p></div>`; }).join('');
+    <p style="margin:14px 0 0"><a class="btn" href="mailto:${KONTAKT}?subject=${encodeURIComponent('AI допуна – Образац+ · ' + eur(x.cena))}&body=${encodeURIComponent(tekst)}">Затражи допуну</a></p></div>`; }).join('');
 $('#javite').href = `mailto:${KONTAKT}?subject=${encodeURIComponent('Образац+ – понуда')}&body=${encodeURIComponent('Број рачунара за које тражимо Образац+:\nДелатност:\nНазив фирме и место:\n')}`;
 crtaj();
 </script>
